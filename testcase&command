@@ -1,0 +1,126 @@
+npm install express passport passport-local express-session bcrypt
+
+# OUTPUT
+
+### Test Case 1: Register a New User
+
+**POST:** `http://localhost:3000/register`
+
+**Request:**
+```json
+{
+    "username": "student1",
+    "password": "123456"
+}
+
+
+**Response:**
+```json
+{
+    "message": "User registered successfully"
+}
+```
+**Status:** 201 Created
+
+---
+
+### Test Case 2: Verify MongoDB
+
+**Database:** `PassportDB`
+
+**Collection:** `users`
+
+**Stored Document:**
+```json
+{
+    "_id": "MongoDB generated ID",
+    "username": "student1",
+    "password": "$2b$10$..."
+}
+```
+
+---
+
+### Test Case 3: Login with Correct Credentials
+
+**POST:** `http://localhost:3000/login`
+
+**Request:**
+```json
+{
+    "username": "student1",
+    "password": "123456"
+}
+```
+
+**Response:**
+```json
+{
+    "message": "Login successful",
+    "username": "student1"
+}
+```
+**Status:** 200 OK
+
+---
+
+### Test Case 4: Login with Incorrect Password
+
+**POST:** `http://localhost:3000/login`
+
+**Request:**
+```json
+{
+    "username": "student1",
+    "password": "wrong123"
+}
+```
+
+**Response:**
+```json
+{
+    "status": "Unauthorized"
+}
+```
+**Status:** 401 Unauthorized
+
+---
+
+### Test Case 5: Access Protected Route
+
+**GET:** `http://localhost:3000/home`
+
+**Response:**
+```json
+{
+    "message": "Welcome to Home Page",
+    "username": "student1"
+}
+```
+
+---
+
+### Test Case 6: Logout
+
+**POST:** `http://localhost:3000/logout`
+
+**Response:**
+```json
+{
+    "message": "Logout successful"
+}
+```
+
+---
+
+### Test Case 7: Access Home After Logout
+
+**GET:** `http://localhost:3000/home`
+
+**Response:**
+```json
+{
+    "message": "Unauthorized. Please login first."
+}
+```
+**Status:** 401 Unauthorized
